@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beauty-RAG Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=soft-title-contrast" />
+    <link rel="stylesheet" href="/sidebar.css" />
+    <link rel="stylesheet" href="/micro-animations.css" />
+    <link rel="stylesheet" href="/dynamic-background.css" />
+    <link rel="stylesheet" href="/smart-interactivity.css?v=pretty-headings" />
+    <link rel="stylesheet" href="/uiverse-loader.css" />
+    <link rel="stylesheet" href="/beauty-cards.css?v=glass-cards" />
+    <link rel="stylesheet" href="/uiverse-profile-card.css" />
+    <link rel="stylesheet" href="/soft-beauty-interactions.css" />
+  </head>
+  <body>
+    <div class="page-backdrop hero-section" aria-hidden="true">
+      <div class="page-backdrop__image hero-section__bg"></div>
+      <div class="page-backdrop__veil"></div>
+    </div>
+
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-ambient__gradient"></div>
+      <div class="bg-ambient__orb bg-ambient__orb--1"></div>
+      <div class="bg-ambient__orb bg-ambient__orb--2"></div>
+      <div class="bg-ambient__orb bg-ambient__orb--3"></div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden" aria-hidden="true">
+      <div class="loader">
+        <div class="box"></div>
+        <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <clipPath id="clipping-walrus">
+              <polygon points="75,25 88,38 82,58 65,72 42,75 25,58 22,38"></polygon>
+              <polygon points="50,12 68,22 72,42 58,62 38,62 25,42 30,22"></polygon>
+              <polygon points="48,35 62,30 70,48 62,65 45,70 30,58 32,42"></polygon>
+              <polygon points="40,38 55,32 62,50 50,68 35,62 30,48 36,40"></polygon>
+              <polygon points="38,40 52,36 58,52 48,66 33,60 28,46 34,42"></polygon>
+              <polygon points="58,36 72,40 76,54 66,70 50,68 44,54 48,44"></polygon>
+              <polygon points="56,42 68,44 72,58 62,72 48,70 42,56 46,48"></polygon>
+            </clipPath>
+          </defs>
+        </svg>
+      </div>
+      <p class="loader-caption" data-i18n="loading">Hämtar svar från kunskapsbasen…</p>
+    </div>
+
+    <div class="sidebar__backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar glass-shine" id="sidebar" aria-label="Sidomeny" data-i18n-attr="aria-label" data-i18n="navMain">
+        <div class="sidebar__brand">
+          <h1 data-i18n="sidebarBrand">Soft Beauty</h1>
+        </div>
+
+        <nav class="sidebar__nav">
+          <a href="#hero" class="sidebar__link" data-nav="hero">
+            <span class="sidebar__icon float-icon" aria-hidden="true">🏠</span>
+            <span data-i18n="navDashboard">Start</span>
+          </a>
+          <a href="#sources-section" class="sidebar__link" data-nav="sources">
+            <span class="sidebar__icon float-icon" aria-hidden="true">📊</span>
+            <span data-i18n="navAnalytics">Källor</span>
+          </a>
+          <a href="#fraga" class="sidebar__link is-active" data-nav="ask">
+            <span class="sidebar__icon float-icon" aria-hidden="true">💅</span>
+            <span data-i18n="navServices">Assistent</span>
+          </a>
+          <a href="#profile-settings" class="sidebar__link" data-nav="profile" data-open-profile>
+            <span class="sidebar__icon float-icon" aria-hidden="true">👤</span>
+            <span data-i18n="navClients">Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a
+            href="#profile-settings"
+            class="sidebar__link sidebar__link--settings"
+            data-nav="settings"
+            data-open-profile
+            data-settings-tab="advanced"
+          >
+            <span class="sidebar__icon float-icon" aria-hidden="true">⚙️</span>
+            <span data-i18n="navSettings">Inställningar</span>
+          </a>
+          <div class="sidebar__lang lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__trigger"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              aria-label="Språk"
+              data-i18n-attr="aria-label"
+              data-i18n="langMenu"
+            >
+              <span class="lang-switcher__flag lang-switcher__flag--sv" aria-hidden="true"></span>
+              <span class="lang-switcher__current" data-i18n="langSv">svenska</span>
+              <svg class="lang-switcher__chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+            <ul class="lang-switcher__menu hidden" role="listbox" aria-label="Språk" data-i18n-attr="aria-label" data-i18n="langMenu">
+              <li>
+                <button type="button" class="lang-switcher__option is-active" data-lang="sv" role="option">
+                  <span class="lang-switcher__flag lang-switcher__flag--sv" aria-hidden="true"></span>
+                  <span data-i18n="langSv">svenska</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="lang-switcher__option" data-lang="en" role="option">
+                  <span class="lang-switcher__flag lang-switcher__flag--gb" aria-hidden="true"></span>
+                  <span data-i18n="langEn">engelska</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <section
+        id="hero"
+        class="hero-screen"
+        aria-label="Intro"
+        data-i18n-attr="aria-label"
+        data-i18n="heroAria"
+      >
+        <div class="hero-screen__content">
+          <h1 class="hero-screen__title hero-title" data-i18n="sidebarBrand">Soft Beauty</h1>
+          <p class="hero-screen__subtitle" data-i18n="subtitle">
+            Grundade svar om hudvård, hår, makeup och stil — med retrieval från data/sources/.
+          </p>
+          <a href="#fraga" class="hero-screen__cta hero-button btn-glow" data-i18n="heroExplore">Utforska mer</a>
+        </div>
+      </section>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <button type="button" class="app-topbar__menu" id="sidebar-toggle" aria-label="Meny" data-i18n-attr="aria-label" data-i18n="navMain">
+            ☰
+          </button>
+          <span class="app-topbar__title" data-i18n="sidebarBrand">Soft Beauty</span>
+        </header>
+
+        <div class="promo-strip" aria-hidden="true">
+          <p data-i18n="promo">Assignment 4 · Kuraterad kunskapsbas · RAG · FastAPI</p>
+        </div>
+
+        <div class="page-layout">
+      <div class="page-layout__main main-container">
+    <main>
+      <div
+        class="chat-flow"
+        aria-label="Assistent"
+        aria-live="polite"
+        data-i18n-attr="aria-label"
+        data-i18n="chatAria"
+      >
+          <article id="placeholder" class="glass-bubble glass-shine welcome-bubble soft-entrance content-section">
+            <span class="data-card__pill" data-i18n="welcomePill">Välkommen</span>
+            <p class="welcome-bubble__lead" data-i18n="welcomeLead">
+              Ställ en fråga nedan — svaret bygger på hämtade källor, inte gissningar.
+            </p>
+            <ul class="hints" id="hint-list">
+              <li data-hint="hintNiacinamide">Vad gör niacinamide vanligtvis?</li>
+              <li data-hint="hintOily">Enkel rutin för fet, aknebenägen hud</li>
+              <li data-hint="hintFrizz">Hur minskar jag frissigt hår?</li>
+            </ul>
+          </article>
+
+          <article id="error" class="glass-bubble glass-bubble--error hidden" role="alert"></article>
+
+          <div id="chat-thread" class="chat-thread hidden" aria-live="polite"></div>
+
+          <div id="fraga">
+          <form id="chat-form" class="glass-bubble glass-shine ask-block soft-entrance content-section">
+            <div class="ask-block__top">
+              <div class="form-field ask-block__row ask-block__row--category">
+                <label for="category" class="form-label" data-i18n="categoryLabel">Kategori</label>
+                <select id="category" class="form-control" name="category">
+                  <option value="Skincare" data-i18n="catSkincare">Hudvård</option>
+                  <option value="Haircare" data-i18n="catHaircare">Hår</option>
+                  <option value="Makeup" data-i18n="catMakeup">Makeup</option>
+                  <option value="Style" data-i18n="catStyle">Stil</option>
+                </select>
+              </div>
+
+              <div class="form-field ask-block__row ask-block__row--mode">
+                <label for="mode" class="form-label" data-i18n="modeLabel">Svarsläge</label>
+                <select id="mode" class="form-control" name="mode">
+                  <option value="Q&A mode" data-i18n="modeQa">Q&amp;A — fakta</option>
+                  <option value="Recommendation mode" selected data-i18n="modeRec">
+                    Rekommendation — rutin
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field ask-block__row ask-block__row--input">
+              <div class="ask-input-wrap ask-input-wrap--float">
+                <div class="ask-input-toolbar">
+                  <button
+                    type="button"
+                    id="voice-btn"
+                    class="voice-btn btn-glow"
+                    aria-label="Röstinmatning"
+                    data-i18n-attr="aria-label"
+                    data-i18n="voiceLabel"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" x2="12" y1="19" y2="22"></line>
+                    </svg>
+                  </button>
+                </div>
+                <label for="question" class="ask-field__float-label" data-i18n="questionPlaceholder"
+                  >Ställ din fråga om hudvård, hår eller makeup…</label
+                >
+                <textarea
+                  id="question"
+                  class="form-control ask-field__control"
+                  name="question"
+                  rows="3"
+                  placeholder=" "
+                  required
+                  autocomplete="off"
+                  aria-label="Din fråga"
+                  data-i18n-attr="aria-label"
+                  data-i18n="questionLabel"
+                  aria-controls="suggestions"
+                  aria-autocomplete="list"
+                ></textarea>
+                <ul id="suggestions" class="suggestions hidden" role="listbox" aria-label="Förslag" data-i18n-attr="aria-label" data-i18n="suggestionsAria"></ul>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="ask-block__submit btn-glow" aria-busy="false" data-i18n="submit">
+              Fråga assistenten
+            </button>
+          </form>
+          </div>
+
+          <details id="profile-settings" class="glass-bubble glass-shine profile-drawer soft-entrance content-section">
+            <summary class="profile-drawer__summary" data-i18n="profileSummary">
+              Profil &amp; inställningar (valfritt)
+            </summary>
+            <div class="profile-drawer__body">
+              <div class="tabs" role="tablist" aria-label="Inställningar" data-i18n-attr="aria-label" data-i18n="settingsAria">
+                <button
+                  type="button"
+                  class="tabs__btn is-active"
+                  role="tab"
+                  data-tab="profile"
+                  aria-selected="true"
+                >
+                  <span data-i18n="tabProfile">Profil</span>
+                </button>
+                <button type="button" class="tabs__btn" role="tab" data-tab="advanced" aria-selected="false">
+                  <span data-i18n="tabAdvanced">Avancerat</span>
+                </button>
+              </div>
+
+              <div id="panel-profile" class="tab-panel is-active" role="tabpanel">
+                <div class="profile-grid">
+                  <div class="form-field">
+                    <label for="skin-type" class="form-label" data-i18n="skinType">Hudtyp</label>
+                    <select id="skin-type" class="form-control">
+                      <option value="Not sure" data-i18n="optNotSure">Osäker</option>
+                      <option value="Dry" data-i18n="optDry">Torr</option>
+                      <option value="Oily" data-i18n="optOily">Fet</option>
+                      <option value="Combination" data-i18n="optCombination">Blandad</option>
+                      <option value="Normal" data-i18n="optNormal">Normal</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="sensitivity" class="form-label" data-i18n="sensitivity">Känslighet</label>
+                    <select id="sensitivity" class="form-control">
+                      <option value="Low" data-i18n="optLow">Låg</option>
+                      <option value="Medium" selected data-i18n="optMedium">Medel</option>
+                      <option value="High" data-i18n="optHigh">Hög</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="hair-type" class="form-label" data-i18n="hairType">Hårtyp</label>
+                    <select id="hair-type" class="form-control">
+                      <option value="Not sure" selected data-i18n="optNotSure">Osäker</option>
+                      <option value="Straight" data-i18n="optStraight">Rakt</option>
+                      <option value="Wavy" data-i18n="optWavy">Vågigt</option>
+                      <option value="Curly" data-i18n="optCurly">Lockigt</option>
+                      <option value="Coily" data-i18n="optCoily">Coily</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="budget" class="form-label" data-i18n="budget">Budget</label>
+                    <select id="budget" class="form-control">
+                      <option value="Low" data-i18n="optLow">Låg</option>
+                      <option value="Medium" selected data-i18n="optMedium">Medel</option>
+                      <option value="High" data-i18n="optHigh">Hög</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="routine-length" class="form-label" data-i18n="routine">Rutin</label>
+                    <select id="routine-length" class="form-control">
+                      <option value="Minimal (2-3 steps)" selected data-i18n="optRoutineMin">
+                        Minimal (2–3 steg)
+                      </option>
+                      <option value="Standard (4-5 steps)" data-i18n="optRoutineStd">
+                        Standard (4–5 steg)
+                      </option>
+                      <option value="Detailed (6+ steps)" data-i18n="optRoutineDet">
+                        Detaljerad (6+ steg)
+                      </option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="experience-level" class="form-label" data-i18n="level">Nivå</label>
+                    <select id="experience-level" class="form-control">
+                      <option value="Beginner" selected data-i18n="optBeginner">Nybörjare</option>
+                      <option value="Intermediate" data-i18n="optIntermediate">Medel</option>
+                      <option value="Advanced" data-i18n="optAdvanced">Avancerad</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="form-label field-label" data-i18n="goals">Mål</p>
+                <div class="goal-chips" id="goal-chips"></div>
+              </div>
+
+              <div id="panel-advanced" class="tab-panel" role="tabpanel" hidden>
+                <div class="range-inline form-field">
+                  <label for="top-k" class="form-label"
+                    ><span data-i18n="topK">Top-k</span> <small id="top-k-value">4</small></label
+                  >
+                  <input type="range" id="top-k" min="1" max="8" value="4" />
+                </div>
+                <div class="range-inline form-field">
+                  <label for="temperature" class="form-label"
+                    ><span data-i18n="temperature">Temperatur</span> <small id="temperature-value"
+                      >0.2</small
+                    ></label
+                  >
+                  <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.2" />
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div id="results-area" class="results-area beauty-results content-section hidden">
+            <section
+              id="sources-section"
+              class="hidden"
+              aria-label="Hämtade källor"
+              data-i18n-attr="aria-label"
+              data-i18n="sourcesAria"
+            >
+              <h3 class="beauty-cards-heading" data-i18n="sourcesHeading">Hämtade källor</h3>
+              <div id="sources" class="beauty-cards-grid"></div>
+            </section>
+          </div>
+      </div>
+    </main>
+      </div>
+    </div>
+
+      <aside class="profile-card-anchor" aria-label="Kontakt">
+        <div class="profile-card">
+          <div class="profile-card__pic">
+            <img src="/images/hero-glam.png" alt="" width="200" height="230" loading="lazy" />
+          </div>
+          <div class="profile-card__bottom">
+            <div class="profile-card__actions">
+              <div class="profile-card__social">
+                <a
+                  class="profile-card__social-link"
+                  href="https://www.linkedin.com/in/hereng-issa-524562172"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 4.126 0 2.062 2.062 0 0 1-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  class="profile-card__social-link"
+                  href="https://github.com/herengissa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <button type="button" class="profile-card__cta" id="profile-cta-btn" data-i18n="contactMe">
+                Contact Me
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+        <footer>
+      <p data-i18n="footerDisclaimer">Utbildningsprototyp — inte medicinsk rådgivning.</p>
+      <p class="credits">
+        Bakgrund:
+        <a href="https://unsplash.com/@anthonytran" target="_blank" rel="noopener noreferrer"
+          >Anthony Tran</a
+        >
+        / Unsplash · Kortfoton:
+        <a href="https://unsplash.com/@adrianfernandez" target="_blank" rel="noopener noreferrer"
+          >Adrian Fernández</a
+        >,
+        <a href="https://unsplash.com/@taisiia" target="_blank" rel="noopener noreferrer"
+          >Taisiia Stupak</a
+        >,
+        <a href="https://unsplash.com/@paulsiewert" target="_blank" rel="noopener noreferrer"
+          >Paul Siewert</a
+        >,
+        <a href="https://unsplash.com/@alipazani" target="_blank" rel="noopener noreferrer"
+          >Ali Pazani</a
+        >
+        / Unsplash · Profilkort:
+        <a href="https://uiverse.io/Smit-Prajapati" target="_blank" rel="noopener noreferrer"
+          >Smit-Prajapati</a
+        >
+        / Uiverse
+      </p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="/i18n.js" defer></script>
+    <script src="/app.js?v=pretty-headings" defer></script>
+    <script src="/micro-animations.js" defer></script>
+    <script src="/dynamic-background.js" defer></script>
+    <script src="/smart-interactivity.js?v=pretty-headings" defer></script>
+    <script src="/soft-beauty-interactions.js" defer></script>
+  </body>
+</html>

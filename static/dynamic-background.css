@@ -1,0 +1,215 @@
+/* Dynamic backgrounds — full-page photo, gradient drift, glass reflections */
+
+/* ─── Full-page hero photo (fixed behind all UI) ─── */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Parallax — fixed layer + slow scroll shift (see dynamic-background.js) */
+.hero-section .page-backdrop__image,
+.page-backdrop__image {
+  position: absolute;
+  inset: -6%;
+  background: url("/images/ian-dooley-y_CSTKJ0bEs-unsplash.jpg") center center / cover no-repeat;
+  background-attachment: fixed;
+  background-position: center center;
+  background-size: cover;
+  will-change: background-position;
+  transition: background-position 0.2s ease-out;
+}
+
+.page-backdrop__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 253, 251, 0.18);
+  backdrop-filter: blur(4px) saturate(1.1);
+  -webkit-backdrop-filter: blur(4px) saturate(1.1);
+}
+
+@media (max-width: 767px) {
+  .page-backdrop__image {
+    background-attachment: scroll;
+  }
+}
+
+/* ─── Animated pastel gradient (subtle tint on top of photo) ─── */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-ambient__gradient {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.35;
+  background: linear-gradient(
+    125deg,
+    #f5ede3 0%,
+    #f7dde2 28%,
+    #fffdfb 52%,
+    #f7dde2 72%,
+    #f5ede3 100%
+  );
+  background-size: 320% 320%;
+  animation: pastel-gradient-shift 22s ease-in-out infinite;
+}
+
+.bg-ambient__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.2;
+  animation: orb-float 16s ease-in-out infinite;
+}
+
+.bg-ambient__orb--1 {
+  width: min(42vw, 320px);
+  height: min(42vw, 320px);
+  top: 8%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(255, 253, 251, 0.9) 0%, transparent 70%);
+  animation-duration: 18s;
+}
+
+.bg-ambient__orb--2 {
+  width: min(36vw, 280px);
+  height: min(36vw, 280px);
+  bottom: 12%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(247, 221, 226, 0.85) 0%, transparent 72%);
+  animation-duration: 20s;
+  animation-delay: -6s;
+}
+
+.bg-ambient__orb--3 {
+  width: min(28vw, 200px);
+  height: min(28vw, 200px);
+  top: 42%;
+  right: 22%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, transparent 68%);
+  animation-duration: 14s;
+  animation-delay: -3s;
+}
+
+@keyframes pastel-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  33% {
+    background-position: 55% 65%;
+  }
+  66% {
+    background-position: 100% 25%;
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -18px) scale(1.06);
+  }
+}
+
+/* ─── Glass reflections on panels & sidebar ─── */
+.glass-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    transparent 42%,
+    transparent 58%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 56%
+  );
+  animation: panel-glass-sweep 11s ease-in-out infinite;
+}
+
+.glass-shine > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar.glass-shine > .sidebar__brand,
+.sidebar.glass-shine > .sidebar__nav,
+.sidebar.glass-shine > .sidebar__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar.glass-shine::after {
+  animation-duration: 14s;
+  animation-delay: -4s;
+}
+
+.glass-bubble.glass-shine.content-section::after {
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+@keyframes panel-glass-sweep {
+  0%,
+  100% {
+    transform: translateX(-10%) skewX(-12deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(220%) skewX(-12deg);
+    opacity: 0.7;
+  }
+}
+
+body > *:not(.bg-ambient):not(.page-backdrop) {
+  position: relative;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-ambient__gradient,
+  .bg-ambient__orb,
+  .glass-shine::after {
+    animation: none !important;
+  }
+
+  .page-backdrop__image {
+    transition: none !important;
+    background-attachment: scroll !important;
+    background-position: center center !important;
+  }
+}

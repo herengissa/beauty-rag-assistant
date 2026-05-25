@@ -1,0 +1,417 @@
+/* Beauty cards — topic-themed headers + thumbs */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;500;700&display=swap");
+
+.beauty-results {
+  --pwf-radius: var(--card-radius, 12px);
+  --pwf-accent: var(--dusty-pink, #d8a7b1);
+  --pwf-rose: var(--soft-rose, #f7dde2);
+  --pwf-dark: var(--charcoal-brown, #3a2f2f);
+  font-family: "DM Sans", "Roboto Slab", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.beauty-cards-heading {
+  margin: 0.25rem 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted, #6f5f5f);
+}
+
+.beauty-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.beauty-cards-grid .beauty-card {
+  max-width: none;
+  width: 100%;
+}
+
+.beauty-card-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.beauty-card {
+  background: rgba(255, 253, 251, 0.34);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--pwf-radius);
+  width: 100%;
+  max-width: 360px;
+  box-shadow:
+    0 18px 42px rgba(58, 47, 47, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+@media (hover: hover) {
+  .beauty-card:hover {
+    background: rgba(255, 253, 251, 0.44);
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 22px 52px rgba(58, 47, 47, 0.11),
+      0 0 28px rgba(247, 221, 226, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  }
+}
+
+.beauty-card--active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.beauty-card__header {
+  background: var(--cream-white, #fffdfb) url("/images/hero-spa.png") center center no-repeat;
+  background-size: cover;
+  border-radius: var(--pwf-radius) var(--pwf-radius) 0 0;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 5rem 1rem 0;
+  position: relative;
+}
+
+.beauty-card__header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, var(--pwf-accent) 100%);
+}
+
+/* Hår */
+.beauty-card__header--hair {
+  background-image: url("/images/hero-motion.png");
+  background-position: center 30%;
+}
+
+.beauty-card__header--hair::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(58, 47, 47, 0.88) 100%);
+}
+
+/* Makeup */
+.beauty-card__header--makeup {
+  background-image: url("/images/hero-glam.png");
+  background-position: center 40%;
+}
+
+.beauty-card__header--makeup::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(216, 167, 177, 0.92) 100%);
+}
+
+/* Hudvård */
+.beauty-card__header--skincare {
+  background-image: url("/images/hero-cream.png");
+  background-position: center 45%;
+}
+
+.beauty-card__header--skincare::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(201, 149, 160, 0.95) 100%);
+}
+
+/* Ingredienser / aktiva */
+.beauty-card__header--ingredients {
+  background-image: url("/images/hero-products.png");
+  background-position: center center;
+}
+
+.beauty-card__header--ingredients::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(154, 120, 130, 0.95) 100%);
+}
+
+/* Stil */
+.beauty-card__header--style {
+  background-image: url("/images/hero-hand.png");
+  background-position: center 35%;
+}
+
+.beauty-card__header--style::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(216, 167, 177, 0.9) 100%);
+}
+
+/* Wellness / bad */
+.beauty-card__header--wellness {
+  background-image: url("/images/hero-bath.png");
+}
+
+.beauty-card__header--wellness::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, rgba(247, 221, 226, 0.95) 100%);
+}
+
+/* Spa / allmänt */
+.beauty-card__header--spa {
+  background-image: url("/images/hero-spa.png");
+  background-position: center 50%;
+}
+
+.beauty-card__header--spa::before {
+  background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, var(--pwf-accent) 100%);
+}
+
+.beauty-card__header h2 {
+  align-self: flex-start;
+  margin: auto 4.75rem 0.9rem 0.85rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  background: rgba(255, 253, 251, 0.32);
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 22px rgba(58, 47, 47, 0.1);
+  font-size: 0.9rem;
+  color: #6f2438;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+  line-height: 1.25;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.beauty-card__thumb {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: rgba(255, 253, 251, 0.62);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: var(--pwf-radius) 5px 5px 5px;
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  z-index: 2;
+  transform: translate(0, -75%);
+  box-shadow:
+    0 8px 22px rgba(58, 47, 47, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.beauty-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--pwf-radius) * 0.75) 5px 5px 5px;
+}
+
+.beauty-card__body {
+  position: relative;
+  border-radius: var(--pwf-radius) 0 var(--pwf-radius) var(--pwf-radius);
+  background: rgba(255, 253, 251, 0.58);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  margin-top: -1.25rem;
+  padding: 1rem 0 0.35rem;
+  z-index: 1;
+}
+
+.beauty-card__title {
+  padding: 0 1.35rem 0.45rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--charcoal-brown, #3a2f2f);
+}
+
+.beauty-card__desc {
+  padding: 0 1.35rem 0.5rem;
+  line-height: 1.45;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--muted, #6f5f5f);
+  white-space: pre-wrap;
+}
+
+/* Source excerpt — warm beige inset */
+.source-snippet {
+  margin: 0 1.35rem 0.5rem;
+  padding: 0.75rem;
+  border-radius: var(--card-radius, 12px);
+  background: rgba(255, 253, 251, 0.38);
+  backdrop-filter: blur(10px) saturate(1.12);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12);
+  border: 1px solid rgba(216, 167, 177, 0.3);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--charcoal-brown, #3a2f2f);
+  white-space: normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 18px rgba(58, 47, 47, 0.04);
+}
+
+.source-snippet.beauty-card__desc {
+  padding: 0.75rem;
+  margin: 0 1.35rem 0.5rem;
+  color: var(--charcoal-brown, #3a2f2f);
+}
+
+.source-snippet .md-heading {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0.5rem 0 0.45rem;
+  padding: 0.26rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(247, 221, 226, 0.68);
+  border: 1px solid rgba(216, 167, 177, 0.32);
+  color: #6f2438;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.source-snippet .md-heading:first-child {
+  margin-top: 0;
+}
+
+.source-snippet .md-heading--1,
+.source-snippet .md-heading--2 {
+  display: block;
+  width: fit-content;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(247, 221, 226, 0.78), rgba(255, 253, 251, 0.76));
+  font-size: 0.9rem;
+}
+
+.source-snippet p {
+  margin: 0.35rem 0;
+}
+
+.source-snippet ul,
+.source-snippet ol {
+  margin: 0.35rem 0 0.65rem;
+  padding-left: 1.05rem;
+}
+
+.source-snippet li {
+  margin: 0.28rem 0;
+}
+
+.source-snippet li::marker {
+  color: var(--dusty-pink, #d8a7b1);
+}
+
+.beauty-card__desc--clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.beauty-card__desc--clamp.beauty-card__desc--expanded {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  display: block;
+}
+
+.beauty-card__see-more {
+  display: none;
+  margin: 0 1.35rem 0.65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pwf-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.beauty-card__see-more.is-visible {
+  display: inline-block;
+}
+
+.beauty-card__see-more:focus-visible {
+  outline: none;
+  color: #6f2438;
+  text-decoration-color: #6f2438;
+  box-shadow: 0 0 0 3px rgba(247, 221, 226, 0.78);
+  border-radius: 999px;
+}
+
+.beauty-card[data-variant="hair"] .beauty-card__see-more {
+  color: var(--pwf-dark);
+}
+
+.beauty-card[data-variant="wellness"] .beauty-card__see-more {
+  color: var(--accent-deep, #9a7882);
+}
+
+.beauty-card[data-variant="makeup"] .beauty-card__see-more,
+.beauty-card[data-variant="spa"] .beauty-card__see-more,
+.beauty-card[data-variant="style"] .beauty-card__see-more,
+.beauty-card[data-variant="skincare"] .beauty-card__see-more,
+.beauty-card[data-variant="ingredients"] .beauty-card__see-more {
+  color: var(--pwf-accent);
+}
+
+.beauty-card__meta {
+  order: 100;
+  padding: 0.75rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted, #6f5f5f);
+  font-size: 0.75rem;
+  background: rgba(245, 237, 227, 0.42);
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  border-top: 1px solid rgba(247, 221, 226, 0.72);
+  border-radius: 0 0 var(--pwf-radius) var(--pwf-radius);
+}
+
+.beauty-card__meta-label {
+  font-weight: 500;
+  color: var(--muted, #6f5f5f);
+}
+
+.beauty-card__score {
+  margin-left: auto;
+  color: var(--muted, #6f5f5f);
+}
+
+.beauty-card__score span {
+  font-weight: 500;
+  color: var(--pwf-accent);
+}
+
+.beauty-card[data-variant="hair"] .beauty-card__score span {
+  color: var(--pwf-dark);
+}
+
+.beauty-card[data-variant="wellness"] .beauty-card__score span {
+  color: var(--accent-deep, #9a7882);
+}
+
+@media (max-width: 480px) {
+  .beauty-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .beauty-card {
+    max-width: 100%;
+  }
+}

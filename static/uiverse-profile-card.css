@@ -1,0 +1,192 @@
+/* Profile card — adapted from https://uiverse.io/Smit-Prajapati */
+
+.profile-card-anchor {
+  position: static;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  margin-top: 0.25rem;
+}
+
+.profile-card {
+  width: 148px;
+  height: 184px;
+  background: var(--cream-white, #fffdfb);
+  border-radius: 18px;
+  padding: 2px;
+  position: relative;
+  box-shadow: rgba(58, 47, 47, 0.18) 0 16px 32px -24px;
+  transition:
+    border-radius 0.45s ease-in-out,
+    box-shadow 0.2s ease;
+  pointer-events: auto;
+}
+
+.profile-card:hover {
+  box-shadow: rgba(58, 47, 47, 0.2) 0 20px 36px -20px;
+}
+
+.profile-card__pic {
+  position: absolute;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  top: 2px;
+  left: 2px;
+  border-radius: 16px;
+  z-index: 1;
+  border: 0 solid var(--dusty-pink, #d8a7b1);
+  overflow: hidden;
+  transition: all 0.45s ease-in-out 0.15s, z-index 0.45s ease-in-out 0.15s;
+}
+
+.profile-card__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.45s ease-in-out;
+}
+
+.profile-card__bottom {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  background: var(--dusty-pink, #d8a7b1);
+  top: 78%;
+  border-radius: 16px;
+  z-index: 2;
+  box-shadow: rgba(58, 47, 47, 0.12) inset 0 4px 4px 0;
+  overflow: hidden;
+  transition: all 0.45s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
+}
+
+.profile-card__actions {
+  position: absolute;
+  inset: 0;
+  padding: 0 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+}
+
+.profile-card__social {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.profile-card__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream-white, #fffdfb);
+  line-height: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-card__social-link svg {
+  height: 13px;
+  width: 13px;
+  fill: currentColor;
+  filter: drop-shadow(0 4px 4px rgba(58, 47, 47, 0.12));
+}
+
+.profile-card__social-link:hover,
+.profile-card__social-link:focus-visible {
+  color: var(--charcoal-brown, #3a2f2f);
+  transform: scale(1.12);
+  outline: none;
+}
+
+.profile-card__cta {
+  background: var(--cream-white, #fffdfb);
+  color: var(--dusty-pink, #d8a7b1);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.28rem 0.45rem;
+  cursor: pointer;
+  box-shadow: rgba(58, 47, 47, 0.1) 0 4px 6px 0;
+  white-space: nowrap;
+}
+
+.profile-card__cta:hover,
+.profile-card__cta:focus-visible {
+  background: var(--charcoal-brown, #3a2f2f);
+  color: var(--cream-white, #fffdfb);
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .profile-card-anchor {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    margin-top: 0;
+    justify-content: center;
+    z-index: 160;
+  }
+}
+
+@media (hover: hover) {
+  .profile-card:hover {
+    border-top-left-radius: 32px;
+    box-shadow: rgba(58, 47, 47, 0.22) 0 20px 36px -20px;
+  }
+
+  .profile-card:hover .profile-card__bottom {
+    top: 24%;
+    border-radius: 44px 16px 16px 16px;
+    transition: all 0.45s cubic-bezier(0.645, 0.045, 0.355, 1) 0.12s;
+  }
+
+  .profile-card:hover .profile-card__pic {
+    width: 52px;
+    height: 52px;
+    top: 6px;
+    left: 6px;
+    border-radius: 50%;
+    z-index: 3;
+    border: 3px solid var(--dusty-pink, #d8a7b1);
+    box-shadow: rgba(58, 47, 47, 0.15) 0 4px 8px 0;
+    transition: all 0.45s ease-in-out, z-index 0.45s ease-in-out 0.08s;
+  }
+
+  .profile-card:hover .profile-card__pic img {
+    transform: scale(1.25);
+    object-position: center 18%;
+  }
+}
+
+@media (max-width: 767px) {
+  .profile-card {
+    width: 128px;
+    height: 158px;
+    border-radius: 16px;
+  }
+
+  .profile-card__pic {
+    border-radius: 14px;
+  }
+
+  .profile-card__bottom {
+    border-radius: 14px;
+  }
+
+  .profile-card__social-link svg {
+    height: 11px;
+    width: 11px;
+  }
+
+  .profile-card__cta {
+    font-size: 0.44rem;
+    padding: 0.24rem 0.38rem;
+  }
+}
